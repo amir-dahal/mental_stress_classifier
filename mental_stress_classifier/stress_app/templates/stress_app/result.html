@@ -1,0 +1,52 @@
+{% extends "stress_app/base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div style="max-width:500px; margin:auto;">
+
+<div class="card p-4 text-center">
+
+<h2>Your Stress Level</h2>
+
+<h1 style="color:red;">
+{{ result }}
+</h1>
+
+<hr>
+
+<h4>Suggestion</h4>
+
+<div style="background:#f5f5f5; padding:10px; border-radius:5px;">
+{{ suggestion }}
+</div>
+
+<br>
+
+<div>
+
+<a class="btn btn-primary"
+href="{% url 'stress_app:questionnaire' %}">
+Test Again
+</a>
+
+<a class="btn btn-success"
+href="{% url 'stress_app:history' %}">
+History
+</a>
+
+<a class="btn btn-dark"
+href="{% url 'stress_app:home' %}">
+Home
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

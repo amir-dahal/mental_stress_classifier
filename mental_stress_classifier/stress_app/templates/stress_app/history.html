@@ -1,0 +1,31 @@
+{% extends "stress_app/base.html" %}
+
+{% block content %}
+
+<div class="card p-4">
+
+<h3>History</h3>
+
+<table class="table table-striped">
+
+<tr>
+<th>Stress</th>
+<th>Suggestion</th>
+<th>Date</th>
+</tr>
+
+{% for r in results %}
+
+<tr>
+<td>{{ r.stress_level }}</td>
+<td>{{ r.suggestion }}</td>
+<td>{{ r.created_at }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

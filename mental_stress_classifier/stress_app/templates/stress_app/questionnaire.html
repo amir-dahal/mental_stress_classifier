@@ -1,0 +1,71 @@
+{% extends "stress_app/base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div style="max-width:600px; margin:auto;">
+
+<div class="card p-4">
+
+<h3>Stress Questionnaire</h3>
+
+<p style="color:gray;">
+Please answer the following questions honestly.
+Select number from 1 to 5 based on how much you feel.
+</p>
+
+<ul style="font-size:14px; color:gray;">
+<li>1 = Very Low</li>
+<li>2 = Low</li>
+<li>3 = Moderate</li>
+<li>4 = High</li>
+<li>5 = Extreme</li>
+</ul>
+
+<hr>
+
+<form method="post">
+
+{% csrf_token %}
+
+{% for q in questions %}
+
+<div class="mb-3">
+
+<label>
+<b>{{ q.text }}</b>
+</label>
+
+<select
+class="form-select mt-1"
+name="{{ q.field }}"
+required
+>
+
+<option value="">Select</option>
+<option value="1">1 - Very Low</option>
+<option value="2">2 - Low</option>
+<option value="3">3 - Moderate</option>
+<option value="4">4 - High</option>
+<option value="5">5 - Extreme</option>
+
+</select>
+
+</div>
+
+{% endfor %}
+
+<button class="btn btn-success w-100">
+Submit
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

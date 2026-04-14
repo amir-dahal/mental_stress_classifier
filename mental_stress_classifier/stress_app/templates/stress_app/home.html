@@ -1,0 +1,20 @@
+{% extends "stress_app/base.html" %}
+
+{% block content %}
+
+<div class="card text-center p-4">
+
+<h2>Welcome {{ user.username }}</h2>
+
+<p>Check your stress level</p>
+
+<a class="btn btn-lg btn-primary"
+href="{% url 'stress_app:questionnaire' %}">
+
+Start Test
+
+</a>
+
+</div>
+
+{% endblock %}
